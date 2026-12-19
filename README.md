@@ -3,6 +3,8 @@
 A static page for end-of-term grading: load a Canvas gradebook CSV, apply a flat curve,
 set letter cutoffs on a distribution chart, check class GPA, and export the result.
 
+Open it at https://jucheol.github.io/grade-web/
+
 ## Privacy
 
 - No server. Parsing, grading and file generation all happen in the browser.
