@@ -11,7 +11,7 @@ const LABEL_Y = 15; // region labels (swatch + letter · percent)
 const HANDLE_Y = 24; // cutoff handles sit in their own row, above the bars
 const HANDLE_H = 18;
 const TOP = HANDLE_Y + HANDLE_H + 8; // top of the histogram area
-const HIST_H = 210;
+const HIST_H = 130;
 const R = 5; // dot radius
 const GAP = 2; // surface gap between bars and between stacked segments
 
