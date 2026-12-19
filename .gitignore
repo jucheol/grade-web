@@ -1,0 +1,7 @@
+# Never commit gradebook exports or decision files
+*.csv
+!tests/fixtures/synthetic_*.csv
+decision_*.json
+grades_*.csv
+private/
+node_modules/

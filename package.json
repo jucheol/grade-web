@@ -1,0 +1,10 @@
+{
+  "name": "grade-web",
+  "private": true,
+  "type": "module",
+  "description": "Static page for end-of-term curve and letter cutoffs from a Canvas gradebook CSV",
+  "scripts": {
+    "test": "node --test",
+    "fixtures": "node tests/fixtures/generate.js"
+  }
+}
