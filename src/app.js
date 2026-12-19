@@ -1,0 +1,575 @@
+// Wires state to the page. Student data lives only in memory; settings
+// (curve, cutoffs, base column, borderline, target) go to localStorage per course and term.
+
+import { parseCanvas, baseWarnings, totalsDiffer, termFromFileName, DEFAULT_BASE, TOTAL_COLUMNS } from './canvas.js';
+import {
+  gradeCohort, summarize, minCurveForGPA, largestGaps, nearestCutoff, moveCutoff, cutoffsValid,
+  effectiveCutoffs, LETTERS, CUT_LETTERS, DEFAULT_CUTOFFS, DEFAULT_CURVE, DEFAULT_BORDERLINE, clean,
+} from './grading.js';
+import { sha256Hex, gradesCSV, decisionJSON, readDecision, courseSlug } from './export.js';
+import { createChart } from './chart.js';
+
+const $ = (id) => document.getElementById(id);
+const STORE = 'grade-web:v1';
+
+const state = {
+  data: null,
+  fileName: '',
+  sha256: '',
+  term: '',
+  active: null,
+  cohorts: new Map(), // key -> { settings, excluded: Map, overrides: Map }
+  sort: 'score',
+  expanded: new Set(),
+  pendingDecision: null,
+};
+
+// ---------- helpers ----------
+
+function h(tag, attrs = {}, ...children) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k in e && typeof v !== 'string') e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) e.append(c);
+  return e;
+}
+
+const f2 = (x) => (x === null || x === undefined ? '–' : x.toFixed(2));
+const signed = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2);
+const pct = (x) => `${Math.round(x)}%`;
+
+function message(text, kind = 'info') {
+  $('messages').replaceChildren(h('div', { class: `msg msg-${kind}` }, text));
+}
+
+function defaults() {
+  return {
+    base: state.data?.baseColumns.includes(DEFAULT_BASE) ? DEFAULT_BASE : state.data?.baseColumns.at(-1),
+    curve: DEFAULT_CURVE,
+    cutoffs: { ...DEFAULT_CUTOFFS },
+    borderline: DEFAULT_BORDERLINE,
+    target: 3.0,
+  };
+}
+
+const storeKey = (key) => `${STORE}:${key}:${state.term}`;
+
+function loadSettings(key) {
+  const d = defaults();
+  try {
+    const raw = localStorage.getItem(storeKey(key));
+    if (!raw) return d;
+    const s = JSON.parse(raw);
+    const cutoffs = { ...d.cutoffs, ...(s.cutoffs ?? {}) };
+    return {
+      base: state.data.baseColumns.includes(s.base) ? s.base : d.base,
+      curve: Number.isFinite(s.curve) ? s.curve : d.curve,
+      cutoffs: cutoffsValid(cutoffs) ? cutoffs : d.cutoffs,
+      borderline: Number.isFinite(s.borderline) ? s.borderline : d.borderline,
+      target: Number.isFinite(s.target) ? s.target : d.target,
+    };
+  } catch {
+    return d;
+  }
+}
+
+function saveSettings() {
+  const c = cur();
+  if (!c) return;
+  try {
+    localStorage.setItem(storeKey(state.active), JSON.stringify(c.settings));
+  } catch {
+    /* storage unavailable: settings just are not remembered */
+  }
+}
+
+const cur = () => state.cohorts.get(state.active);
+const cohortData = () => state.data?.cohorts.find((c) => c.key === state.active);
+
+function compute() {
+  const c = cur();
+  const cd = cohortData();
+  const rows = gradeCohort(cd.students, c.settings, c);
+  const summary = summarize(rows);
+  const gaps = largestGaps(rows, 4, 0.5);
+  return { c, cd, rows, summary, gaps };
+}
+
+// ---------- loading ----------
+
+async function loadFile(file) {
+  const text = await file.text();
+  if (/\.json$/i.test(file.name) || /^\s*\{/.test(text)) return loadDecision(text, file.name);
+  return loadCSV(text, file.name);
+}
+
+async function loadCSV(text, fileName) {
+  let data;
+  try {
+    data = parseCanvas(text);
+  } catch (e) {
+    message(`Could not read ${fileName}: ${e.message}`, 'error');
+    return;
+  }
+  if (!data.students.length) {
+    message(`${fileName}: no students found.`, 'error');
+    return;
+  }
+  state.data = data;
+  state.fileName = fileName;
+  state.sha256 = await sha256Hex(text);
+  state.term = termFromFileName(fileName);
+  $('term').value = state.term;
+  state.cohorts = new Map();
+  for (const cd of data.cohorts) {
+    state.cohorts.set(cd.key, { settings: loadSettings(cd.key), excluded: new Map(), overrides: new Map() });
+  }
+  state.active = data.cohorts[0].key;
+  state.expanded.clear();
+  const counts = data.cohorts.map((c) => `${c.label} ${c.students.length}`).join(', ');
+  message(`Loaded ${data.students.length} students (${counts}).`, 'ok');
+  $('workspace').hidden = false;
+  if (state.pendingDecision) {
+    const d = state.pendingDecision;
+    state.pendingDecision = null;
+    applyDecision(d);
+  }
+  render();
+}
+
+function loadDecision(text, fileName) {
+  let d;
+  try {
+    d = readDecision(JSON.parse(text));
+  } catch (e) {
+    message(`Could not read ${fileName}: ${e.message}`, 'error');
+    return;
+  }
+  if (!state.data) {
+    state.pendingDecision = d;
+    message(`Decision for ${d.course} (${d.term}) loaded. Now load the gradebook CSV it was made from${d.fileName ? ` (${d.fileName})` : ''}.`, 'info');
+    return;
+  }
+  applyDecision(d);
+  render();
+}
+
+function applyDecision(d) {
+  if (!state.cohorts.has(d.course)) {
+    message(`This decision is for ${d.course}, which is not in the loaded CSV.`, 'error');
+    return;
+  }
+  state.active = d.course;
+  const c = cur();
+  const base = state.data.baseColumns.includes(d.settings.base) ? d.settings.base : c.settings.base;
+  c.settings = {
+    ...c.settings,
+    base,
+    curve: d.settings.curve,
+    cutoffs: { ...d.settings.cutoffs },
+    borderline: d.settings.borderline ?? c.settings.borderline,
+  };
+  if (d.term) {
+    state.term = d.term;
+    $('term').value = d.term;
+  }
+  const ids = new Set(cohortData().students.map((s) => s.sisId));
+  c.excluded = new Map([...d.excluded].filter(([id]) => ids.has(id)));
+  c.overrides = new Map([...d.overrides].filter(([id]) => ids.has(id)));
+  const missing = d.excluded.size + d.overrides.size - c.excluded.size - c.overrides.size;
+  saveSettings();
+  const parts = [`Restored settings for ${d.course}: curve ${signed(d.settings.curve)}, cutoffs ${CUT_LETTERS.map((L) => `${L} ${d.settings.cutoffs[L]}`).join(' / ')}.`];
+  if (c.excluded.size || c.overrides.size) parts.push(`${c.excluded.size} exclusion(s), ${c.overrides.size} override(s).`);
+  if (missing > 0) parts.push(`${missing} marked student(s) not found in this CSV.`);
+  if (d.sha256 && d.sha256 !== state.sha256) {
+    parts.unshift('Warning: this decision was made from a different CSV (SHA-256 differs).');
+    message(parts.join(' '), 'error');
+  } else {
+    message(parts.join(' '), 'ok');
+  }
+}
+
+// ---------- rendering ----------
+
+let chart;
+
+function render() {
+  if (!state.data) return;
+  const view = compute();
+  renderFile();
+  renderTabs();
+  renderControls(view);
+  renderWarnings(view);
+  chart.render({
+    rows: view.rows,
+    cutoffs: view.c.settings.cutoffs,
+    curve: view.c.settings.curve,
+    borderline: view.c.settings.borderline,
+    summary: view.summary,
+    gaps: view.gaps,
+    nearest: (x) => nearestCutoff(view.c.settings.cutoffs, x),
+  });
+  $('chart-title').textContent = `${view.cd.label}: distribution of curved scores (curve ${signed(view.c.settings.curve)})`;
+  renderSummary(view);
+  renderTable(view);
+}
+
+function renderFile() {
+  $('file-name').replaceChildren(
+    h('strong', {}, state.fileName),
+    h('span', { class: 'hash', title: `SHA-256 ${state.sha256}` }, ` · SHA-256 ${state.sha256.slice(0, 12)}…`),
+  );
+}
+
+function renderTabs() {
+  $('tabs').replaceChildren(...state.data.cohorts.map((cd) => h('button', {
+    type: 'button',
+    role: 'tab',
+    class: `tab${cd.key === state.active ? ' on' : ''}`,
+    'aria-selected': String(cd.key === state.active),
+    onclick: () => {
+      state.active = cd.key;
+      state.expanded.clear();
+      render();
+    },
+  }, `${cd.label} (${cd.students.length})`)));
+}
+
+function setIfIdle(input, value) {
+  if (document.activeElement !== input) input.value = value;
+}
+
+function renderControls({ c, cd }) {
+  const s = c.settings;
+  const base = $('base');
+  base.replaceChildren(...state.data.baseColumns.map((col) => h('option', { value: col, selected: col === s.base }, col)));
+  const td = totalsDiffer(cd.students, state.data.baseColumns, s.base);
+  base.title = TOTAL_COLUMNS.filter((col) => col in td.vsRef)
+    .map((col) => `${col}: differs from ${s.base} for ${td.vsRef[col]} student(s)`).join('\n');
+  $('base-note').textContent = td.anyDiff
+    ? `The four total columns differ for ${td.anyDiff} of ${cd.students.length} students${state.data.unpostedAssignments.length ? ' (unposted grades)' : ''}. Hover the menu for details.`
+    : 'All four total columns agree.';
+
+  setIfIdle($('curve'), s.curve.toFixed(2));
+  const range = $('curve-range');
+  range.max = String(Math.max(15, Math.ceil(s.curve)));
+  range.min = String(Math.min(0, Math.floor(s.curve)));
+  range.value = String(s.curve);
+  for (const L of CUT_LETTERS) {
+    const inp = $(`cut-${L}`);
+    setIfIdle(inp, String(s.cutoffs[L]));
+    inp.classList.remove('invalid');
+  }
+  const raw = effectiveCutoffs(s.cutoffs, s.curve);
+  $('raw-cutoffs').textContent = `Raw-score equivalent: ${CUT_LETTERS.map((L) => `${L} ${+raw[L].toFixed(2)}`).join(' / ')}`;
+  setIfIdle($('borderline'), String(s.borderline));
+  setIfIdle($('target'), s.target.toFixed(2));
+  renderTarget();
+}
+
+let targetCurve = null;
+function renderTarget() {
+  const c = cur();
+  const cd = cohortData();
+  const t = c.settings.target;
+  const out = $('target-result');
+  const btn = $('target-apply');
+  targetCurve = null;
+  if (!Number.isFinite(t) || t < 0 || t > 4) {
+    out.textContent = 'Enter a GPA between 0 and 4.';
+    btn.disabled = true;
+    return;
+  }
+  const res = minCurveForGPA(cd.students, c.settings.base, c.settings.cutoffs, t, c);
+  if (!res) {
+    out.textContent = `→ not reachable at these cutoffs`;
+    btn.disabled = true;
+    return;
+  }
+  targetCurve = res.curve;
+  out.textContent = `→ minimal curve ${signed(res.curve)} (GPA ${res.gpa.toFixed(2)})`;
+  btn.disabled = Math.abs(res.curve - c.settings.curve) < 1e-9;
+}
+
+function renderWarnings({ c, cd }) {
+  const all = [...state.data.warnings, ...baseWarnings(cd.students, c.settings.base)];
+  const box = $('warnings');
+  box.hidden = all.length === 0;
+  const serious = all.filter((w) => w.kind !== 'info').length;
+  $('warnings-summary').textContent = `Import notes: ${all.length} (${serious} to review)`;
+  $('warnings-list').replaceChildren(...all.map((w) => h('li', { class: `w-${w.kind}` },
+    w.title,
+    w.items.length ? h('ul', {}, ...w.items.map((i) => h('li', {}, i))) : null)));
+}
+
+function renderSummary({ summary: s }) {
+  const parts = LETTERS.map((L) => h('span', { class: 'sum-item' },
+    h('span', { class: `chip bg-${L}` }, L), ` ${s.counts[L]} (${pct(s.percents[L])})`));
+  $('summary').replaceChildren(
+    h('div', { class: 'sum-line' }, ...parts,
+      h('span', { class: 'gpa' }, 'Class GPA ', h('strong', {}, s.gpa === null ? '–' : s.gpa.toFixed(2)))),
+    h('div', { class: 'sum-line sub' },
+      `Counted ${s.n} · Mean ${f2(s.mean)} · Median ${f2(s.median)} · Excluded ${s.excluded}`,
+      s.overridden ? ` · Overrides ${s.overridden}` : '',
+      s.ungraded ? ` · No base score ${s.ungraded}` : ''),
+  );
+}
+
+function flagsFor(r) {
+  const s = r.student;
+  const f = [];
+  if (r.curved === null) f.push(h('span', { class: 'flag flag-err' }, 'no score'));
+  if (r.borderline) f.push(h('span', { class: 'flag flag-border', title: `Within ±${cur().settings.borderline} of ${r.nearCut.join(', ')} cutoff` }, `±${cur().settings.borderline} ${r.nearCut.join('')}`));
+  if (s.blanks.length) f.push(h('span', { class: 'flag flag-warn', title: `Blank: ${s.blanks.join(', ')}` }, `blank ${s.blanks.length}`));
+  if (s.unposted) f.push(h('span', { class: 'flag', title: 'Posted and unposted totals differ' }, 'unposted'));
+  if (s.hasOverride) f.push(h('span', { class: 'flag flag-warn', title: `Canvas override: ${[s.override.score, s.override.grade, s.override.status].filter(Boolean).join(' / ')}` }, 'Canvas override'));
+  return f;
+}
+
+function renderTable({ c, rows }) {
+  const focusKey = document.activeElement?.dataset?.key;
+  const sorted = state.sort === 'name'
+    ? [...rows].sort((a, b) => a.student.name.localeCompare(b.student.name, 'en'))
+    : rows;
+  const body = [];
+  for (const r of sorted) {
+    const s = r.student;
+    const id = s.sisId;
+    const open = state.expanded.has(id);
+    const cls = ['row', r.excluded ? 'excluded' : '', r.borderline && !r.excluded ? 'borderline' : '', open ? 'open' : ''].join(' ');
+    const ovSelect = h('select', {
+      'data-key': `ov:${id}`,
+      'aria-label': `Override letter for ${s.name}`,
+      onchange: (e) => {
+        const v = e.target.value;
+        if (v) c.overrides.set(id, { letter: v, reason: c.overrides.get(id)?.reason ?? reasonOf(c, id) });
+        else c.overrides.delete(id);
+        render();
+      },
+    }, h('option', { value: '' }, '—'), ...LETTERS.map((L) => h('option', { value: L, selected: r.overridden && r.letter === L }, L)));
+    body.push(h('tr', { class: cls },
+      h('td', { class: 'r' }, r.rank ?? ''),
+      h('td', { class: 'name' }, h('button', {
+        type: 'button', class: 'expander', 'aria-expanded': String(open), 'data-key': `ex:${id}`,
+        onclick: () => {
+          if (open) state.expanded.delete(id); else state.expanded.add(id);
+          render();
+        },
+      }, open ? '▾ ' : '▸ ', s.name)),
+      h('td', { class: 'mono' }, id),
+      h('td', { class: 'r mono' }, f2(r.base)),
+      h('td', { class: 'r mono strong' }, f2(r.curved)),
+      h('td', {}, r.letter ? h('span', { class: `chip bg-${r.letter}`, title: r.overridden ? `Override (computed ${r.computed})` : '' }, r.letter + (r.overridden ? '*' : '')) : '–'),
+      h('td', { class: 'r mono' }, r.gapBelow === null ? '–' : r.gapBelow.toFixed(2)),
+      h('td', { class: 'r mono' }, r.toNextCutoff === null ? '–' : `${r.toNextCutoff.toFixed(2)} → ${r.nextLetter}`),
+      h('td', { class: 'flags' }, h('div', { class: 'flag-list' }, ...flagsFor(r))),
+      h('td', { class: 'c' }, h('input', {
+        type: 'checkbox', checked: r.excluded, 'data-key': `x:${id}`, 'aria-label': `Exclude ${s.name}`,
+        onchange: (e) => {
+          if (e.target.checked) c.excluded.set(id, reasonOf(c, id));
+          else c.excluded.delete(id);
+          render();
+        },
+      })),
+      h('td', {}, ovSelect),
+      h('td', {}, h('input', {
+        type: 'text', class: 'reason', placeholder: 'reason', value: reasonOf(c, id), 'data-key': `r:${id}`,
+        'aria-label': `Reason for ${s.name}`,
+        oninput: (e) => {
+          const v = e.target.value;
+          reasons.set(`${state.active}:${id}`, v);
+          if (c.excluded.has(id)) c.excluded.set(id, v);
+          if (c.overrides.has(id)) c.overrides.get(id).reason = v;
+        },
+      })),
+    ));
+    if (open) body.push(h('tr', { class: 'detail' }, h('td', { colspan: 12 }, detailFor(r))));
+  }
+  $('tbody').replaceChildren(...body);
+  if (focusKey) document.querySelector(`[data-key="${CSS.escape(focusKey)}"]`)?.focus();
+}
+
+const reasons = new Map();
+function reasonOf(c, id) {
+  return reasons.get(`${state.active}:${id}`) ?? c.overrides.get(id)?.reason ?? c.excluded.get(id) ?? '';
+}
+
+function detailFor(r) {
+  const s = r.student;
+  const kinds = ['Current', 'Unposted Current', 'Final', 'Unposted Final'];
+  const groups = state.data.groups;
+  const table = h('table', { class: 'groups' },
+    h('thead', {}, h('tr', {}, h('th', {}, 'Group'), ...kinds.map((k) => h('th', { class: 'r' }, k)))),
+    h('tbody', {},
+      ...groups.map((g) => h('tr', {}, h('td', {}, g.name), ...kinds.map((k) => h('td', { class: 'r mono' }, f2(s.groupScores[g.name][k]))))),
+      h('tr', { class: 'total' }, h('td', {}, 'Total'), ...kinds.map((k) => h('td', { class: 'r mono' }, f2(s.scores[`${k} Score`]))))),
+  );
+  const info = [
+    h('div', {}, h('strong', {}, 'Section: '), s.section),
+    h('div', {}, h('strong', {}, 'Blank items: '), s.blanks.length ? s.blanks.join(', ') : 'none'),
+  ];
+  if (s.hasOverride) info.push(h('div', {}, h('strong', {}, 'Canvas override: '), [s.override.score, s.override.grade, s.override.status].filter(Boolean).join(' / ')));
+  if (r.overridden) info.push(h('div', {}, h('strong', {}, 'Letter override: '), `${r.letter} (computed ${r.computed ?? '–'})`));
+  return h('div', { class: 'detail-box' }, table, h('div', { class: 'detail-info' }, ...info));
+}
+
+// ---------- events ----------
+
+function update(fn) {
+  const c = cur();
+  if (!c) return;
+  fn(c.settings);
+  saveSettings();
+  render();
+}
+
+function bind() {
+  chart = createChart($('chart'), {
+    onCutoff: (L, v, done) => {
+      const next = moveCutoff(cur().settings.cutoffs, L, v);
+      if (!next) return;
+      cur().settings.cutoffs = next;
+      if (done) saveSettings();
+      render();
+    },
+    onGap: (g) => {
+      const c = cur();
+      const L = nearestCutoff(c.settings.cutoffs, g.mid);
+      const next = moveCutoff(c.settings.cutoffs, L, g.mid);
+      if (!next) {
+        message(`Moving ${L} to ${g.mid.toFixed(2)} would break the cutoff order.`, 'error');
+        return;
+      }
+      c.settings.cutoffs = next;
+      saveSettings();
+      message(`${L} cutoff moved to ${g.mid.toFixed(2)}: middle of the gap ${g.lo.toFixed(2)}–${g.hi.toFixed(2)}.`, 'ok');
+      render();
+    },
+  });
+
+  const input = $('file');
+  input.addEventListener('change', () => {
+    if (input.files[0]) loadFile(input.files[0]);
+    input.value = '';
+  });
+  const drop = $('drop');
+  drop.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    drop.classList.add('over');
+  });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    drop.classList.remove('over');
+    const f = e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+  // Dropping a file anywhere else must not navigate away from the page.
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => e.preventDefault());
+
+  $('term').addEventListener('change', (e) => {
+    state.term = e.target.value.trim() || termFromFileName('');
+    saveSettings();
+  });
+  $('base').addEventListener('change', (e) => update((s) => { s.base = e.target.value; }));
+  const num = (el) => {
+    const v = parseFloat(el.value);
+    return Number.isFinite(v) ? v : null;
+  };
+  $('curve').addEventListener('input', (e) => {
+    const v = num(e.target);
+    if (v !== null) update((s) => { s.curve = clean(v); });
+  });
+  $('curve').addEventListener('change', render);
+  $('curve-range').addEventListener('input', (e) => update((s) => { s.curve = clean(Number(e.target.value)); }));
+  for (const L of CUT_LETTERS) {
+    const inp = $(`cut-${L}`);
+    inp.addEventListener('input', () => {
+      const v = num(inp);
+      const next = v === null ? null : moveCutoff(cur().settings.cutoffs, L, v);
+      inp.classList.toggle('invalid', !next);
+      if (next) update((s) => { s.cutoffs = next; });
+    });
+    inp.addEventListener('change', render);
+  }
+  $('borderline').addEventListener('input', (e) => {
+    const v = num(e.target);
+    if (v !== null && v >= 0) update((s) => { s.borderline = v; });
+  });
+  $('target').addEventListener('input', (e) => {
+    const v = num(e.target);
+    cur().settings.target = v ?? NaN;
+    if (v !== null) saveSettings();
+    renderTarget();
+  });
+  $('target-apply').addEventListener('click', () => {
+    if (targetCurve === null) return;
+    update((s) => { s.curve = targetCurve; });
+    message(`Curve set to ${signed(targetCurve)} for target GPA ${cur().settings.target.toFixed(2)}.`, 'ok');
+  });
+  $('reset').addEventListener('click', () => {
+    const c = cur();
+    c.settings = { ...defaults(), target: c.settings.target };
+    saveSettings();
+    render();
+  });
+  $('sort-score').addEventListener('click', () => setSort('score'));
+  $('sort-name').addEventListener('click', () => setSort('name'));
+  $('export-csv').addEventListener('click', exportCSV);
+  $('export-json').addEventListener('click', exportJSON);
+  $('print').addEventListener('click', () => window.print());
+  for (const b of document.querySelectorAll('[data-demo]')) b.addEventListener('click', () => loadDemo(b.dataset.demo));
+}
+
+function setSort(s) {
+  state.sort = s;
+  $('sort-score').classList.toggle('on', s === 'score');
+  $('sort-name').classList.toggle('on', s === 'name');
+  render();
+}
+
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = h('a', { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function fileBase() {
+  return `${courseSlug(state.active)}_${state.term || 'term'}`;
+}
+
+function exportCSV() {
+  const { c, rows } = compute();
+  download(`grades_${fileBase()}.csv`, gradesCSV(rows, c.settings), 'text/csv');
+  message(`Saved grades_${fileBase()}.csv (name order). Keep it in a private folder.`, 'ok');
+}
+
+function exportJSON() {
+  const { c, rows, summary } = compute();
+  const d = decisionJSON({
+    course: state.active, term: state.term, fileName: state.fileName, sha256: state.sha256,
+    settings: c.settings, summary, rows,
+  });
+  download(`decision_${fileBase()}.json`, JSON.stringify(d, null, 2) + '\n', 'application/json');
+  message(`Saved decision_${fileBase()}.json.`, 'ok');
+}
+
+// Synthetic sample data (invented students) for trying the page; loaded lazily.
+async function loadDemo(which) {
+  const { DEMO } = await import('./demo-data.js');
+  const name = which === '451' ? 'synthetic_451.csv' : 'synthetic_458_558.csv';
+  await loadCSV(DEMO[name], `2026-12-18T1200_${name}`);
+}
+
+bind();
+const demo = new URLSearchParams(location.search).get('demo');
+if (demo) loadDemo(demo === '451' ? '451' : '458');
