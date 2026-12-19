@@ -17,19 +17,19 @@ const real = d451.cohorts[0].students;
 test('boundary: 89.99 is B, 90.00 is A (no rounding)', () => {
   assert.equal(letterFor(89.99, DEFAULT_CUTOFFS), 'B');
   assert.equal(letterFor(90.0, DEFAULT_CUTOFFS), 'A');
-  assert.equal(letterFor(76.999, DEFAULT_CUTOFFS), 'C');
-  assert.equal(letterFor(59.99, DEFAULT_CUTOFFS), 'F');
-  assert.equal(letterFor(60, DEFAULT_CUTOFFS), 'D');
+  assert.equal(letterFor(79.999, DEFAULT_CUTOFFS), 'C');
+  assert.equal(letterFor(49.99, DEFAULT_CUTOFFS), 'F');
+  assert.equal(letterFor(50, DEFAULT_CUTOFFS), 'D');
   const rows = gradeCohort(cohort([89.99, 90.0]), set(0));
   assert.deepEqual(rows.map((r) => r.letter), ['A', 'B']);
 });
 
 test('boundary survives floating point after a curve', () => {
-  // 84.99 + 5.01 and 76.43 + 0.57 are not exact in binary floating point
+  // 84.99 + 5.01 and 79.43 + 0.57 are not exact in binary floating point
   assert.equal(curvedScore(84.99, 5.01), 90);
   assert.equal(gradeCohort(cohort([84.99]), set(5.01))[0].letter, 'A');
-  assert.equal(gradeCohort(cohort([76.43]), set(0.57))[0].letter, 'B');
-  assert.equal(gradeCohort(cohort([76.43]), set(0.56))[0].letter, 'C');
+  assert.equal(gradeCohort(cohort([79.43]), set(0.57))[0].letter, 'B');
+  assert.equal(gradeCohort(cohort([79.43]), set(0.56))[0].letter, 'C');
 });
 
 test('curved scores above 100 are not capped', () => {
@@ -39,7 +39,7 @@ test('curved scores above 100 are not capped', () => {
 });
 
 test('curve +5 with A 90 gives the same letters as curve 0 with A 85', () => {
-  const cutsShifted = { A: 85, B: 72, C: 65, D: 55 };
+  const cutsShifted = { A: 85, B: 75, C: 65, D: 45 };
   const a = gradeCohort(real, set(5));
   const b = gradeCohort(real, set(0, cutsShifted));
   const byId = (rows) => Object.fromEntries(rows.map((r) => [r.student.sisId, r.letter]));
@@ -66,16 +66,16 @@ test('GPA: A4 B3 C2 D1 F0, excluded students left out, overrides used', () => {
 });
 
 test('summary: counts, percents, mean, median', () => {
-  const sum = summarize(gradeCohort(cohort([95, 91, 80, 72, 50]), set(0)));
+  const sum = summarize(gradeCohort(cohort([95, 91, 80, 72, 40]), set(0)));
   assert.deepEqual(sum.counts, { A: 2, B: 1, C: 1, D: 0, F: 1 });
   assert.equal(sum.percents.A, 40);
-  assert.equal(sum.mean, 77.6);
+  assert.equal(sum.mean, 75.6);
   assert.equal(sum.median, 80);
   assert.equal(median([1, 2, 3, 4]), 2.5);
 });
 
 test('rank, gap to next student, distance to next cutoff, borderline', () => {
-  const rows = gradeCohort(cohort([97.66, 97.25, 89.4, 76.2]), { ...set(0), borderline: 1 });
+  const rows = gradeCohort(cohort([97.66, 97.25, 89.4, 79.2]), { ...set(0), borderline: 1 });
   assert.deepEqual(rows.map((r) => r.rank), [1, 2, 3, 4]);
   assert.equal(rows[0].gapBelow, 0.41);
   assert.equal(rows[3].gapBelow, null);
@@ -119,7 +119,7 @@ test('target GPA respects exclusions', () => {
   const s = cohort([85, 70, 20]);
   const marks = { excluded: new Map([['3', '']]) };
   const res = minCurveForGPA(s, B, DEFAULT_CUTOFFS, 3.5, marks);
-  assert.equal(res.curve, 7);
+  assert.equal(res.curve, 10);
   assert.equal(res.gpa, 3.5);
 });
 
@@ -135,5 +135,5 @@ test('largest gaps and nearest cutoff', () => {
 test('cutoff order is enforced', () => {
   assert.ok(cutoffsValid(DEFAULT_CUTOFFS));
   assert.equal(moveCutoff(DEFAULT_CUTOFFS, 'B', 91), null);
-  assert.deepEqual(moveCutoff(DEFAULT_CUTOFFS, 'B', 77.1), { A: 90, B: 77.1, C: 70, D: 60 });
+  assert.deepEqual(moveCutoff(DEFAULT_CUTOFFS, 'B', 77.1), { A: 90, B: 77.1, C: 70, D: 50 });
 });

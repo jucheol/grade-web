@@ -7,7 +7,7 @@
 export const LETTERS = ['A', 'B', 'C', 'D', 'F'];
 export const CUT_LETTERS = ['A', 'B', 'C', 'D'];
 export const POINTS = { A: 4, B: 3, C: 2, D: 1, F: 0 };
-export const DEFAULT_CUTOFFS = Object.freeze({ A: 90, B: 77, C: 70, D: 60 });
+export const DEFAULT_CUTOFFS = Object.freeze({ A: 90, B: 80, C: 70, D: 50 });
 export const DEFAULT_CURVE = 0;
 export const DEFAULT_BORDERLINE = 1;
 

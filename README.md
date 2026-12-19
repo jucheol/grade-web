@@ -27,7 +27,7 @@ Open it at https://jucheol.github.io/grade-web/
 
 Rules: `curved = base + curve` (not capped at 100); letter is A if `curved ≥ A`, and so on, with no rounding;
 GPA points A 4, B 3, C 2, D 1, F 0 (no +/−); excluded students are left out of GPA and distribution.
-Defaults: base column `Unposted Final Score`, curve 0, cutoffs A 90 / B 77 / C 70 / D 60.
+Defaults: base column `Unposted Final Score`, curve 0, cutoffs A 90 / B 80 / C 70 / D 50.
 
 ## Layout
 

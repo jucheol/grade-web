@@ -49,7 +49,7 @@ test('decision JSON round trip restores settings, exclusions and overrides', asy
   const dj = decisionJSON({ course: cohort.key, term: '26f', fileName: 'x.csv', sha256: sha, settings, summary, rows, generatedAt: new Date('2026-12-18T00:00:00Z') });
   assert.equal(dj.source.sha256, sha);
   assert.equal(dj.comparison, 'curved >= cutoff, no rounding');
-  assert.deepEqual(dj.rawCutoffs, { A: 87.5, B: 74.5, C: 67.5, D: 57.5 });
+  assert.deepEqual(dj.rawCutoffs, { A: 87.5, B: 77.5, C: 67.5, D: 47.5 });
   assert.equal(dj.counted, cohort.students.length - 1);
   assert.equal(Object.values(dj.distribution).reduce((t, x) => t + x.count, 0), dj.counted);
   assert.deepEqual(dj.excluded, [{ sisId: id0, reason: 'withdrew' }]);
