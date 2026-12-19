@@ -524,7 +524,6 @@ function bind() {
   $('export-csv').addEventListener('click', exportCSV);
   $('export-json').addEventListener('click', exportJSON);
   $('print').addEventListener('click', () => window.print());
-  for (const b of document.querySelectorAll('[data-demo]')) b.addEventListener('click', () => loadDemo(b.dataset.demo));
 }
 
 function setSort(s) {
@@ -563,13 +562,4 @@ function exportJSON() {
   message(`Saved decision_${fileBase()}.json.`, 'ok');
 }
 
-// Synthetic sample data (invented students) for trying the page; loaded lazily.
-async function loadDemo(which) {
-  const { DEMO } = await import('./demo-data.js');
-  const name = which === '451' ? 'synthetic_451.csv' : 'synthetic_458_558.csv';
-  await loadCSV(DEMO[name], `2026-12-18T1200_${name}`);
-}
-
 bind();
-const demo = new URLSearchParams(location.search).get('demo');
-if (demo) loadDemo(demo === '451' ? '451' : '458');

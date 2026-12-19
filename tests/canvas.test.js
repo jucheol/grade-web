@@ -5,16 +5,10 @@ import {
   parseCanvas, stripLeadingZeros, coursesInSection, isTestStudent, termFromFileName,
   baseWarnings, totalsDiffer, DEFAULT_BASE,
 } from '../src/canvas.js';
-import { DEMO } from '../src/demo-data.js';
 
 const fx = (f) => readFileSync(new URL(`./fixtures/${f}`, import.meta.url), 'utf8');
 const d451 = parseCanvas(fx('synthetic_451.csv'));
 const d458 = parseCanvas(fx('synthetic_458_558.csv'));
-
-test('fixtures match the bundled demo data', () => {
-  assert.equal(DEMO['synthetic_451.csv'], fx('synthetic_451.csv'));
-  assert.equal(DEMO['synthetic_458_558.csv'], fx('synthetic_458_558.csv'));
-});
 
 test('test student is excluded', () => {
   assert.equal(d451.students.length, 40);

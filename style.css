@@ -51,7 +51,6 @@ button, input, select { font: inherit; color: inherit; }
 .hash { color: var(--muted); font-size: 12px; }
 .file-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
 .file-row input { padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; }
-.demo-links { color: var(--muted); font-size: 12.5px; }
 button.link { background: none; border: none; color: var(--accent); padding: 0 4px; cursor: pointer; text-decoration: underline; font-size: 12.5px; }
 .msg { padding: 6px 10px; border-radius: 6px; font-size: 13px; }
 .msg-ok { background: #e7f5ec; }

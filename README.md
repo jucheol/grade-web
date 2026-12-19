@@ -27,8 +27,6 @@ Rules: `curved = base + curve` (not capped at 100); letter is A if `curved ≥ A
 GPA points A 4, B 3, C 2, D 1, F 0 (no +/−); excluded students are left out of GPA and distribution.
 Defaults: base column `Unposted Final Score`, curve 0, cutoffs A 90 / B 77 / C 70 / D 60.
 
-`?demo=451` or `?demo=458` loads synthetic sample data.
-
 ## Layout
 
 ```
@@ -39,7 +37,6 @@ src/grading.js   curve, letters, GPA, gaps, target-GPA search (pure functions)
 src/chart.js     SVG distribution chart with draggable cutoffs
 src/export.js    grades CSV, decision JSON, SHA-256
 src/app.js       state, page wiring, localStorage settings
-src/demo-data.js synthetic sample data (generated)
 tests/           node --test; fixtures/generate.js builds the synthetic CSVs
 ```
 
