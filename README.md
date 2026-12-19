@@ -1,4 +1,4 @@
-# grade.daonio.com
+# grade-web
 
 A static page for end-of-term grading: load a Canvas gradebook CSV, apply a flat curve,
 set letter cutoffs on a distribution chart, check class GPA, and export the result.
@@ -46,4 +46,4 @@ tests/           node --test; fixtures/generate.js builds the synthetic CSVs
 No build step and no dependencies. Run tests with `node --test`; serve locally with
 `python3 -m http.server` and open http://localhost:8000/.
 
-Hosted on GitHub Pages at https://grade.daonio.com (DNS: CNAME `grade` → `jucheol.github.io`).
+Hosted on GitHub Pages at https://jucheol.github.io/grade-web/

@@ -4,7 +4,7 @@
 import { toCSV } from './csv.js';
 import { LETTERS, CUT_LETTERS } from './grading.js';
 
-export const DECISION_KIND = 'grade.daonio.com/decision';
+export const DECISION_KIND = 'grade-web/decision';
 
 /** SHA-256 of a string (UTF-8) or ArrayBuffer/Uint8Array, as lowercase hex. */
 export async function sha256Hex(input) {
