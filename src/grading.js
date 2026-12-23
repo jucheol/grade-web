@@ -68,7 +68,8 @@ export function gradeCohort(students, settings, marks = {}) {
     const ov = overrides.get(s.sisId);
     const letter = ov && LETTERS.includes(ov.letter) ? ov.letter : computed;
     const isExcluded = excluded.has(s.sisId);
-    const canvasLetter = graded ? letterFor(curved, CANVAS_DEFAULT_SCHEME) : null;
+    // Canvas's own letter: the base score before the curve, under Canvas's default scheme.
+    const canvasLetter = graded ? letterFor(b, CANVAS_DEFAULT_SCHEME) : null;
     const nearCut = graded
       ? CUT_LETTERS.filter((L) => Math.abs(curved - cutoffs[L]) <= borderline + 1e-9)
       : [];
@@ -83,7 +84,7 @@ export function gradeCohort(students, settings, marks = {}) {
       overrideReason: ov?.reason ?? '',
       excluded: isExcluded,
       excludeReason: excluded.get(s.sisId) ?? '',
-      // Letter Canvas's default scheme gives the curved score, and whether it differs from this page's letter.
+      // Letter Canvas's default scheme gives the base score (no curve), and whether it differs from this page's letter.
       canvasLetter,
       canvasDiffers: !isExcluded && letter !== null && canvasLetter !== null && letter !== canvasLetter,
       borderline: nearCut.length > 0,

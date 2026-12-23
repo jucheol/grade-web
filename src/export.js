@@ -82,7 +82,7 @@ const fmt2 = (x) => (x === null || x === undefined ? '' : x.toFixed(2));
  * Grades CSV for Faculty Center entry, in name order.
  * Columns: SIS ID (leading zeros stripped), name, section, base, curve, curved,
  * letter, computed letter, excluded, override, reason, and the letter Canvas's default scheme
- * (A 90 / B 80 / C 70 / D 60) gives the curved score.
+ * (A 90 / B 80 / C 70 / D 60) gives the base score before the curve.
  */
 export function gradesCSV(rows, settings) {
   const sorted = [...rows].sort((a, b) => a.student.name.localeCompare(b.student.name, 'en'));

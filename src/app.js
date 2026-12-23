@@ -321,7 +321,7 @@ function renderSummary({ summary: s }) {
       ' · ',
       h('span', {
         class: s.canvasDiffers ? 'canvas-count on' : 'canvas-count',
-        title: "Students whose letter differs from Canvas's default scheme (A 90 / B 80 / C 70 / D 60) applied to the curved score",
+        title: "Students whose letter differs from Canvas's default scheme (A 90 / B 80 / C 70 / D 60) applied to the base score before the curve",
       }, `Differs from Canvas default scheme ${s.canvasDiffers}`)),
   );
 }
@@ -342,7 +342,7 @@ function canvasCell(r) {
   if (!r.canvasDiffers) return h('span', { class: 'canvas-same', title: "Same letter under Canvas's default scheme" }, r.canvasLetter);
   return h('span', {
     class: `chip bg-${r.canvasLetter} canvas-diff`,
-    title: `Canvas's default scheme (A 90 / B 80 / C 70 / D 60) gives ${r.canvasLetter} for ${f2(r.curved)}; this page gives ${r.letter}`,
+    title: `Canvas's default scheme (A 90 / B 80 / C 70 / D 60) gives ${r.canvasLetter} for the base score ${f2(r.base)} (before the curve); this page gives ${r.letter}`,
   }, `≠ ${r.canvasLetter}`);
 }
 

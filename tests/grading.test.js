@@ -138,26 +138,32 @@ test('cutoff order is enforced', () => {
   assert.deepEqual(moveCutoff(DEFAULT_CUTOFFS, 'B', 77.1), { A: 90, B: 77.1, C: 70, D: 50 });
 });
 
-test('Canvas default scheme letter of the curved score, and where it differs from this page', () => {
+test('Canvas default scheme letter of the base score (before the curve), and where it differs', () => {
   assert.deepEqual({ ...CANVAS_DEFAULT_SCHEME }, { A: 90, B: 80, C: 70, D: 60 });
   const cut = { A: 88, B: 77, C: 70, D: 60 };
-  // curved = base + 2: 90 (A/A), 88.5 (A/B), 79 (B/C), 75 (C/C), 59.99 (F/F), 76.99 (C/C)
+  // base  88    86.5  77    73    57.99  74.99
+  // page  A     A     B     C     F      C      (curved = base + 2 against cut)
+  // canvas B    B     C     C     F      C      (base against 90/80/70/60)
   const s = cohort([88, 86.5, 77, 73, 57.99, 74.99]);
   const rows = gradeCohort(s, set(2, cut));
   const by = (id) => rows.find((r) => r.student.sisId === String(id));
-  assert.deepEqual([1, 2, 3, 4, 5, 6].map((i) => by(i).canvasLetter), ['A', 'B', 'C', 'C', 'F', 'C']);
-  assert.deepEqual([1, 2, 3, 4, 5, 6].map((i) => by(i).canvasDiffers), [false, true, true, false, false, false]);
-  assert.equal(summarize(rows).canvasDiffers, 2);
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map((i) => by(i).letter), ['A', 'A', 'B', 'C', 'F', 'C']);
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map((i) => by(i).canvasLetter), ['B', 'B', 'C', 'C', 'F', 'C']);
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map((i) => by(i).canvasDiffers), [true, true, true, false, false, false]);
+  assert.equal(summarize(rows).canvasDiffers, 3);
+
+  // The curve alone moves a student across Canvas's own cutoff: 89 + 2 = 91 is A here, B in Canvas.
+  assert.equal(gradeCohort(cohort([89]), set(2, CANVAS_DEFAULT_SCHEME))[0].canvasDiffers, true);
 
   // A letter override is compared as the final letter; excluded students are not flagged.
   const marks = { overrides: new Map([['4', { letter: 'B', reason: 'regrade' }]]), excluded: new Map([['2', '']]) };
   const rows2 = gradeCohort(s, set(2, cut), marks);
   assert.equal(rows2.find((r) => r.student.sisId === '4').canvasDiffers, true);
   assert.equal(rows2.find((r) => r.student.sisId === '2').canvasDiffers, false);
-  assert.equal(summarize(rows2).canvasDiffers, 2);
+  assert.equal(summarize(rows2).canvasDiffers, 3);
 
-  // Same cutoffs as Canvas: nothing differs. Ungraded students: no Canvas letter.
-  const rows3 = gradeCohort([...s, { name: 'X, Y', sisId: '9', scores: {} }], set(2, CANVAS_DEFAULT_SCHEME));
+  // No curve and Canvas's cutoffs: nothing differs. Ungraded students: no Canvas letter.
+  const rows3 = gradeCohort([...s, { name: 'X, Y', sisId: '9', scores: {} }], set(0, CANVAS_DEFAULT_SCHEME));
   assert.equal(summarize(rows3).canvasDiffers, 0);
   assert.equal(rows3.find((r) => r.student.sisId === '9').canvasLetter, null);
 });

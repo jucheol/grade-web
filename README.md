@@ -30,10 +30,11 @@ GPA points A 4, B 3, C 2, D 1, F 0 (no +/−); excluded students are left out of
 Defaults: base column `Unposted Final Score`, curve 0, cutoffs A 90 / B 80 / C 70 / D 50.
 
 The **Canvas** column shows the letter Canvas's default scheme (A 90 / B 80 / C 70 / D 60, also the
-CSULB Faculty Center grade-pull table) gives the curved score. Students whose letter here differs are
-marked in the table (red edge, `≠` chip), counted in the summary, and listed alone with **Canvas ≠ only**.
-These are the students whose grade would come out different if the curved score went into Canvas with
-its default scheme. The grades CSV includes this letter as `Canvas Default Letter`.
+CSULB Faculty Center grade-pull table) gives the base score, before the curve: the grade Canvas itself
+would show. Students whose letter here differs are marked in the table (red edge, `≠` chip), counted in
+the summary, and listed alone with **Canvas ≠ only**. These are the students whose grade changes from
+Canvas's because of the curve, the cutoffs or a letter override. The grades CSV includes this letter as
+`Canvas Default Letter`.
 
 ## Layout
 
