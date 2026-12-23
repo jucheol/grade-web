@@ -1,0 +1,889 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://example.invalid/psc/SS_GRADE_RSTR.GBL?Page=SS_GRADE_ROSTER
+Subject: PeopleUX: Grade Roster: Fall 2026
+Date: Wed, 23 Dec 2026 05:00:00 GMT
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--syntheticRosterFixture0000----"
+
+
+------MultipartBoundary--syntheticRosterFixture0000----
+Content-Type: text/html
+Content-ID: <frame-synthetic@mhtml.blink>
+Content-Transfer-Encoding: quoted-printable
+Content-Location: https://example.invalid/psc/SS_GRADE_RSTR.GBL?Page=SS_GRADE_ROSTER
+
+<!DOCTYPE html>
+<html dir=3D"ltr" lang=3D"en"><head><meta charset=3D"utf-8"><title>PeopleUX=
+: Grade Roster: Fall 2026</title></head>
+<body class=3D"PSPAGE">
+<div id=3D"win0divDERIVED_SSR_FC_SSR_CLASSNAME_LONG"><span class=3D"PSEDITB=
+OX_DISPONLY" id=3D"DERIVED_SSR_FC_SSR_CLASSNAME_LONG">CECS 451 - 02  (90001=
+)</span></div>
+<div id=3D"win0divDERIVED_SSR_FC_DESCR254"><span class=3D"PSEDITBOX_DISPONL=
+Y" id=3D"DERIVED_SSR_FC_DESCR254">Artificial Intelligence (Seminar)</span><=
+/div>
+<label for=3D"DERIVED_SR_GRD_RSTR_TYPE_SEQ">Grade Roster Type</label><selec=
+t id=3D"DERIVED_SR_GRD_RSTR_TYPE_SEQ" class=3D"PSDROPDOWNLIST"><option valu=
+e=3D"Final Grade" selected=3D"selected">Final Grade</option><option value=
+=3D"Mid-Term Progress">Mid-Term Progress</option></select>
+<label>Approval Status</label><select id=3D"GRADE_RSTR_TYPE_GR_APPROVAL_STA=
+TUS$0" class=3D"PSDROPDOWNLIST"><option value=3D"Approved">Approved</option=
+><option value=3D"Not Reviewed">Not Reviewed</option><option value=3D"Ready=
+ for Review" selected=3D"selected">Ready for Review</option></select>
+<table class=3D"PSLEVEL1GRIDWBO" id=3D"GRADE_ROSTER$scroll$0"><thead><tr><t=
+h>Select</th><th>Name</th><th>ID</th><th>Roster Grade</th><th>Official Grad=
+e</th><th>Academic Career</th><th>Grading Basis</th></tr></thead>
+<tbody>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$0"><span=
+ id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$0" class=3D"PSHYPERLINKDISABLED" tit=
+le=3D"Send E-mail">Applewood,Rowan</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 1</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$0"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_R=
+OSTER_EMPLID$0">041890831</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$0"><span class=3D"PSDROPDOWN=
+LIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$0">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$0"><span =
+class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$0"></span></di=
+v></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$0"><span class=3D"PSEDITBOX=
+_DISPONLY" id=3D"ACADCAR$0">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$0"><span class=3D"PSEDITBOX_DIS=
+PONLY" id=3D"GBE$0">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$1"><span=
+ id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$1" class=3D"PSHYPERLINKDISABLED" tit=
+le=3D"Send E-mail">Brightwater,Jory</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 2</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$1"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_R=
+OSTER_EMPLID$1">062660254</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$1"><span class=3D"PSDROPDOWN=
+LIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$1"></span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$1"><span =
+class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$1"></span></di=
+v></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$1"><span class=3D"PSEDITBOX=
+_DISPONLY" id=3D"ACADCAR$1">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$1"><span class=3D"PSEDITBOX_DIS=
+PONLY" id=3D"GBE$1">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$2"><span=
+ id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$2" class=3D"PSHYPERLINKDISABLED" tit=
+le=3D"Send E-mail">Cobblestone,Oriel</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 3</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$2"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_R=
+OSTER_EMPLID$2">032985124</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$2"><span class=3D"PSDROPDOWN=
+LIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$2">D</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$2"><span =
+class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$2"></span></di=
+v></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$2"><span class=3D"PSEDITBOX=
+_DISPONLY" id=3D"ACADCAR$2">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$2"><span class=3D"PSEDITBOX_DIS=
+PONLY" id=3D"GBE$2">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$3"><span=
+ id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$3" class=3D"PSHYPERLINKDISABLED" tit=
+le=3D"Send E-mail">Dewberry,Cleo</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 4</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$3"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_R=
+OSTER_EMPLID$3">056997093</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$3"><span class=3D"PSDROPDOWN=
+LIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$3">C</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$3"><span =
+class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$3"></span></di=
+v></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$3"><span class=3D"PSEDITBOX=
+_DISPONLY" id=3D"ACADCAR$3">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$3"><span class=3D"PSEDITBOX_DIS=
+PONLY" id=3D"GBE$3">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$4"><span=
+ id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$4" class=3D"PSHYPERLINKDISABLED" tit=
+le=3D"Send E-mail">Emberly,Maren</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 5</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$4"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_R=
+OSTER_EMPLID$4">015059661</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$4"><span class=3D"PSDROPDOWN=
+LIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$4">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$4"><span =
+class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$4"></span></di=
+v></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$4"><span class=3D"PSEDITBOX=
+_DISPONLY" id=3D"ACADCAR$4">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$4"><span class=3D"PSEDITBOX_DIS=
+PONLY" id=3D"GBE$4">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$5"><span=
+ id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$5" class=3D"PSHYPERLINKDISABLED" tit=
+le=3D"Send E-mail">Fernwhistle,Jory</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 6</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$5"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_R=
+OSTER_EMPLID$5">060985324</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$5"><span class=3D"PSDROPDOWN=
+LIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$5">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$5"><span =
+class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$5"></span></di=
+v></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$5"><span class=3D"PSEDITBOX=
+_DISPONLY" id=3D"ACADCAR$5">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$5"><span class=3D"PSEDITBOX_DIS=
+PONLY" id=3D"GBE$5">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$6"><span=
+ id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$6" class=3D"PSHYPERLINKDISABLED" tit=
+le=3D"Send E-mail">Fernwhistle,Maren</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 7</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$6"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_R=
+OSTER_EMPLID$6">069187479</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$6"><span class=3D"PSDROPDOWN=
+LIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$6">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$6"><span =
+class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$6"></span></di=
+v></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$6"><span class=3D"PSEDITBOX=
+_DISPONLY" id=3D"ACADCAR$6">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$6"><span class=3D"PSEDITBOX_DIS=
+PONLY" id=3D"GBE$6">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$7"><span=
+ id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$7" class=3D"PSHYPERLINKDISABLED" tit=
+le=3D"Send E-mail">Fernwhistle,Rowan</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 8</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$7"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_R=
+OSTER_EMPLID$7">026159958</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$7"><span class=3D"PSDROPDOWN=
+LIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$7">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$7"><span =
+class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$7"></span></di=
+v></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$7"><span class=3D"PSEDITBOX=
+_DISPONLY" id=3D"ACADCAR$7">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$7"><span class=3D"PSEDITBOX_DIS=
+PONLY" id=3D"GBE$7">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$8"><span=
+ id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$8" class=3D"PSHYPERLINKDISABLED" tit=
+le=3D"Send E-mail">Fernwhistle,Tamsin</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 9</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$8"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_R=
+OSTER_EMPLID$8">011075059</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$8"><span class=3D"PSDROPDOWN=
+LIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$8">C</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$8"><span =
+class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$8"></span></di=
+v></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$8"><span class=3D"PSEDITBOX=
+_DISPONLY" id=3D"ACADCAR$8">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$8"><span class=3D"PSEDITBOX_DIS=
+PONLY" id=3D"GBE$8">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$9"><span=
+ id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$9" class=3D"PSHYPERLINKDISABLED" tit=
+le=3D"Send E-mail">Glimmerton,Quill</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 10</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$9"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_R=
+OSTER_EMPLID$9">089628369</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$9"><span class=3D"PSDROPDOWN=
+LIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$9">C</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$9"><span =
+class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$9"></span></di=
+v></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$9"><span class=3D"PSEDITBOX=
+_DISPONLY" id=3D"ACADCAR$9">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$9"><span class=3D"PSEDITBOX_DIS=
+PONLY" id=3D"GBE$9">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$10"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$10" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Hollowell,Elio</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 11</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$10"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$10">064149051</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$10"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$10">C</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$10"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$10"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$10"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$10">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$10"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$10">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$11"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$11" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Hollowell,Jory</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 12</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$11"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$11">051273391</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$11"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$11">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$11"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$11"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$11"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$11">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$11"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$11">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$12"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$12" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Hollowell,Vela</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 13</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$12"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$12">012409898</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$12"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$12">D</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$12"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$12"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$12"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$12">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$12"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$12">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$13"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$13" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Inkwater,Zephyr</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 14</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$13"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$13">096139030</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$13"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$13">C</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$13"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$13"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$13"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$13">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$13"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$13">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$14"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$14" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Kettleby,Dorian</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 15</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$14"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$14">063848315</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$14"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$14">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$14"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$14"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$14"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$14">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$14"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$14">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$15"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$15" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Kettleby,Sable</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 16</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$15"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$15">094889306</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$15"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$15">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$15"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$15"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$15"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$15">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$15"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$15">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$16"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$16" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Kettleby,Xanthe</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 17</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$16"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$16">067672028</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$16"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$16">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$16"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$16"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$16"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$16">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$16"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$16">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$17"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$17" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Larkspur,Cleo</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 18</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$17"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$17">071074002</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$17"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$17">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$17"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$17"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$17"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$17">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$17"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$17">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$18"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$18" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Larkspur,Maren</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 19</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$18"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$18">057594320</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$18"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$18">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$18"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$18"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$18"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$18">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$18"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$18">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$19"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$19" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Larkspur,Vela</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 20</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$19"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$19">095467573</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$19"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$19">D</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$19"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$19"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$19"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$19">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$19"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$19">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$20"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$20" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Mossbank,Quill</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 21</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$20"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$20">025401411</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$20"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$20">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$20"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$20"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$20"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$20">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$20"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$20">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$21"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$21" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Mossbank,Yarrow</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 22</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$21"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$21">052774912</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$21"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$21">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$21"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$21"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$21"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$21">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$21"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$21">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$22"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$22" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Nettlefield,Jory</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 23</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$22"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$22">048757327</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$22"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$22">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$22"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$22"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$22"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$22">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$22"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$22">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$23"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$23" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">O'Larkspur,Mae "Mo"</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 24</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$23"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$23">012864742</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$23"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$23">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$23"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$23"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$23"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$23">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$23"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$23">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$24"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$24" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Oakhaven,Ada</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 25</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$24"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$24">022211073</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$24"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$24">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$24"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$24"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$24"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$24">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$24"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$24">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$25"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$25" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Oakhaven,Ione</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 26</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$25"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$25">075537440</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$25"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$25">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$25"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$25"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$25"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$25">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$25"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$25">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$26"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$26" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Oakhaven,Jr., Perrin</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 27</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$26"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$26">092100964</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$26"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$26">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$26"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$26"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$26"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$26">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$26"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$26">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$27"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$27" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Oakhaven,Quill</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 28</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$27"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$27">090525678</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$27"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$27">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$27"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$27"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$27"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$27">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$27"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$27">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$28"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$28" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Oakhaven,Ulric</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 29</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$28"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$28">091496125</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$28"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$28">D</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$28"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$28"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$28"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$28">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$28"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$28">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$29"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$29" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Oakhaven,Vela</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 30</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$29"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$29">066227835</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$29"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$29">C</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$29"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$29"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$29"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$29">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$29"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$29">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$30"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$30" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Oakhaven,Yarrow</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 31</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$30"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$30">071481040</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$30"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$30">C</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$30"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$30"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$30"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$30">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$30"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$30">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$31"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$31" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Pebbleworth,Galen</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 32</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$31"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$31">078915699</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$31"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$31">C</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$31"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$31"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$31"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$31">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$31"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$31">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$32"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$32" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Starling,Jory</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 33</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$32"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$32">035412128</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$32"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$32">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$32"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$32"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$32"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$32">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$32"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$32">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$33"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$33" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Thistledown,Tamsin</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 34</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$33"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$33">098502533</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$33"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$33">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$33"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$33"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$33"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$33">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$33"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$33">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$34"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$34" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Thistledown,Wren</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 35</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$34"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$34">036889173</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$34"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$34">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$34"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$34"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$34"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$34">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$34"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$34">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$35"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$35" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Underhill,Xanthe</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 36</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$35"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$35">041183879</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$35"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$35">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$35"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$35"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$35"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$35">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$35"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$35">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$36"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$36" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Willowmere,Maren</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 37</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$36"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$36">044911962</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$36"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$36">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$36"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$36"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$36"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$36">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$36"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$36">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$37"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$37" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Zinnfeld,Ione</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 38</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$37"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$37">067261456</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$37"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$37">A</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$37"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$37"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$37"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$37">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$37"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$37">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$38"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$38" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Zinnfeld,Oriel</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 39</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$38"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$38">019453065</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$38"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$38">B</span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$38"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$38"></span></=
+div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$38"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$38">Undergraduate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$38"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$38">Graded</span></div></td>
+</tr>
+<tr>
+<td class=3D"gsfield"><div id=3D"win0divDERIVED_SSSMAIL_EMAIL_ADDR$39"><spa=
+n id=3D"DERIVED_SSSMAIL_EMAIL_ADDR$span$39" class=3D"PSHYPERLINKDISABLED" t=
+itle=3D"Send E-mail">Withdrawnly, Testa</span></div></td>
+<th scope=3D"row"><span class=3D"psaccesshidden">Row</span> 40</th>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">ID</b><div id=3D"win=
+0divGRADE_ROSTER_EMPLID$39"><span class=3D"PSEDITBOX_DISPONLY" id=3D"GRADE_=
+ROSTER_EMPLID$39">012340000</span>
+</div></td>
+<td class=3D"gsfield"><b class=3D"ui-table-cell-label">Roster Grade</b><div=
+ id=3D"win0divDERIVED_SR_RSTR_CRSE_GRADE_INPUT$39"><span class=3D"PSDROPDOW=
+NLIST_DISPONLY" id=3D"DERIVED_SR_RSTR_CRSE_GRADE_INPUT$39"></span>
+</div></td>
+<td class=3D"gsfield"><div id=3D"win0divSTDNT_ENRL_CRSE_GRADE_OFF$39"><span=
+ class=3D"PSEDITBOX_DISPONLY" id=3D"STDNT_ENRL_CRSE_GRADE_OFF$39">W</span><=
+/div></td>
+<td class=3D"gsfield"><div id=3D"win0divACADCAR$39"><span class=3D"PSEDITBO=
+X_DISPONLY" id=3D"ACADCAR$39">Post-baccalaureate</span></div></td>
+<td class=3D"gsfield"><div id=3D"win0divGBE$39"><span class=3D"PSEDITBOX_DI=
+SPONLY" id=3D"GBE$39">Administra</span></div></td>
+</tr>
+</tbody></table>
+</body></html>
+
+------MultipartBoundary--syntheticRosterFixture0000----
+Content-Type: image/gif
+Content-Transfer-Encoding: base64
+Content-Location: https://example.invalid/cs/PT_GRID_NO_TABS_1.gif
+
+R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=
+
+------MultipartBoundary--syntheticRosterFixture0000------

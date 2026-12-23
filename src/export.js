@@ -82,13 +82,14 @@ const fmt2 = (x) => (x === null || x === undefined ? '' : x.toFixed(2));
  * Grades CSV for Faculty Center entry, in name order.
  * Columns: SIS ID (leading zeros stripped), name, section, base, curve, curved,
  * letter, computed letter, excluded, override, reason, and the letter Canvas's default scheme
- * (A 90 / B 80 / C 70 / D 60) gives the base score before the curve.
+ * (A 90 / B 80 / C 70 / D 60) gives the base score before the curve, and the Faculty Center roster
+ * grade when a roster is loaded.
  */
 export function gradesCSV(rows, settings) {
   const sorted = [...rows].sort((a, b) => a.student.name.localeCompare(b.student.name, 'en'));
   const out = [[
     'SIS User ID', 'Student', 'Section', settings.base, 'Curve', 'Curved', 'Letter',
-    'Computed Letter', 'Excluded', 'Override', 'Reason', 'Canvas Default Letter',
+    'Computed Letter', 'Excluded', 'Override', 'Reason', 'Canvas Default Letter', 'Roster Grade',
   ]];
   for (const r of sorted) {
     out.push([
@@ -104,6 +105,7 @@ export function gradesCSV(rows, settings) {
       r.overridden ? 'yes' : '',
       [r.excluded ? r.excludeReason : '', r.overridden ? r.overrideReason : ''].filter(Boolean).join('; '),
       r.canvasLetter ?? '',
+      r.roster?.grade ?? '',
     ]);
   }
   return toCSV(out);

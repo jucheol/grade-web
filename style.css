@@ -159,6 +159,14 @@ tr.canvas-diff-row td:first-child { box-shadow: inset 3px 0 0 #b42318; }
 .canvas-same { color: #98a2ad; font-weight: 600; padding-left: 6px; }
 .canvas-diff { outline: 2px solid #b42318; outline-offset: 1px; }
 .canvas-count.on { color: #b42318; font-weight: 600; }
+.roster-line { font-size: 14px; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.roster-line.sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.roster-line.sub.ok { color: var(--A); }
+.roster-bad { color: #b42318; font-weight: 600; }
+.roster-only-list { margin: 6px 0 0; padding-left: 20px; font-size: 13px; color: #3c4650; }
+.roster-diff { outline: 2px solid #b42318; outline-offset: 1px; }
+.bg-X { background: #5b6673; }
+.toggle:disabled { opacity: 0.45; cursor: default; }
 td.empty { color: var(--muted); text-align: center; padding: 14px; }
 .reason { width: 150px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; }
 tr.detail td { background: #fafbfc; }
@@ -177,7 +185,8 @@ tr.detail td { background: #fafbfc; }
 @media print {
   :root { background: #fff; font-size: 11px; }
   .top .privacy, .import, .controls button, .exports, .foot, .sort, .chart-head .note, #curve-range,
-  .tabs, th:nth-child(n+11), td:nth-child(n+11) { display: none !important; }
+  .tabs, th:nth-child(n+12), td:nth-child(n+12) { display: none !important; }
+  #roster button { display: none; }
   .controls .ctl-row:last-child { display: none; }
   .panel { border: none; padding: 4px 0; margin: 0 0 6px; break-inside: avoid; }
   .chart-panel { break-inside: avoid; }

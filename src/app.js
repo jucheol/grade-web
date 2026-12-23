@@ -8,6 +8,7 @@ import {
 } from './grading.js';
 import { sha256Hex, gradesCSV, decisionJSON, readDecision, courseSlug } from './export.js';
 import { createChart } from './chart.js';
+import { isMHTML, readRoster, compareRoster, overlap } from './roster.js';
 
 const $ = (id) => document.getElementById(id);
 const STORE = 'grade-web:v1';
@@ -20,7 +21,9 @@ const state = {
   active: null,
   cohorts: new Map(), // key -> { settings, excluded: Map, overrides: Map }
   sort: 'score',
-  canvasOnly: false, // table shows only students whose letter differs from Canvas's default scheme
+  filter: null, // 'canvas': letter differs from Canvas's default scheme; 'roster': differs from / missing on the roster
+  rosters: new Map(), // cohort key -> { roster, fileName }: Faculty Center grade rosters (.mhtml)
+  pendingRosters: [], // rosters loaded before the gradebook CSV
   expanded: new Set(),
   pendingDecision: null,
 };
@@ -98,15 +101,66 @@ function compute() {
   const rows = gradeCohort(cd.students, c.settings, c);
   const summary = summarize(rows);
   const gaps = largestGaps(rows, 4, 0.5);
-  return { c, cd, rows, summary, gaps };
+  const ro = state.rosters.get(cd.key);
+  const roster = ro ? { ...ro, ...compareRoster(rows, ro.roster) } : null;
+  for (const r of rows) r.roster = roster ? roster.byId.get(r.student.sisId) : null;
+  return { c, cd, rows, summary, gaps, roster };
 }
 
 // ---------- loading ----------
 
 async function loadFile(file) {
   const text = await file.text();
+  if (/\.mht(ml)?$/i.test(file.name) || isMHTML(text)) return loadRoster(text, file.name);
   if (/\.json$/i.test(file.name) || /^\s*\{/.test(text)) return loadDecision(text, file.name);
   return loadCSV(text, file.name);
+}
+
+/** Several files at once: the gradebook CSV first, then decisions and rosters. */
+async function loadFiles(files) {
+  const rank = (f) => (/\.csv$/i.test(f.name) ? 0 : /\.json$/i.test(f.name) ? 1 : 2);
+  for (const f of [...files].sort((a, b) => rank(a) - rank(b))) await loadFile(f);
+}
+
+function loadRoster(text, fileName) {
+  let roster;
+  try {
+    roster = readRoster(text);
+  } catch (e) {
+    message(`Could not read ${fileName}: ${e.message}.`, 'error');
+    return;
+  }
+  if (!state.data) {
+    state.pendingRosters.push({ roster, fileName });
+    message(`Faculty Center roster ${roster.className} loaded (${roster.rows.length} students). Now load the Canvas gradebook CSV.`, 'info');
+    return;
+  }
+  attachRoster({ roster, fileName });
+  render();
+}
+
+/** Attach a roster to the cohort with the same course number, else the one sharing the most students. */
+function attachRoster({ roster, fileName }) {
+  const cohorts = state.data.cohorts;
+  const ids = (cd) => new Set(cd.students.map((s) => s.sisId));
+  let cd = cohorts.find((x) => x.key === roster.course);
+  if (!cd || overlap(roster, ids(cd)) === 0) {
+    cd = [...cohorts].sort((a, b) => overlap(roster, ids(b)) - overlap(roster, ids(a)))[0];
+  }
+  const matched = overlap(roster, ids(cd));
+  if (!matched) {
+    message(`${fileName}: none of the roster's ${roster.rows.length} students are in the loaded Canvas CSV.`, 'error');
+    return;
+  }
+  state.rosters.set(cd.key, { roster, fileName });
+  state.active = cd.key;
+  const notes = [];
+  if (roster.course && roster.course !== cd.key) notes.push(`its course (${roster.course}) is not ${cd.key}`);
+  if (roster.rosterType && roster.rosterType !== 'Final Grade') notes.push(`roster type is ${roster.rosterType}`);
+  if (roster.editable) notes.push('it was saved while grades were being edited; save the roster in Faculty Center, then save the page again');
+  const head = `Faculty Center roster ${roster.className} → ${cd.label}: ${roster.rows.length} students, ${matched} found in Canvas.`;
+  if (notes.length) message(`${head} Check: ${notes.join('; ')}.`, 'error');
+  else message(head, 'ok');
 }
 
 async function loadCSV(text, fileName) {
@@ -127,6 +181,7 @@ async function loadCSV(text, fileName) {
   state.term = termFromFileName(fileName);
   $('term').value = state.term;
   state.cohorts = new Map();
+  state.rosters = new Map();
   for (const cd of data.cohorts) {
     state.cohorts.set(cd.key, { settings: loadSettings(cd.key), excluded: new Map(), overrides: new Map() });
   }
@@ -140,6 +195,7 @@ async function loadCSV(text, fileName) {
     state.pendingDecision = null;
     applyDecision(d);
   }
+  for (const p of state.pendingRosters.splice(0)) attachRoster(p);
   render();
 }
 
@@ -217,6 +273,7 @@ function render() {
   });
   $('chart-title').textContent = `${view.cd.label}: distribution of curved scores (curve ${signed(view.c.settings.curve)})`;
   renderSummary(view);
+  renderRoster(view);
   renderTable(view);
 }
 
@@ -308,6 +365,42 @@ function renderWarnings({ c, cd }) {
     w.items.length ? h('ul', {}, ...w.items.map((i) => h('li', {}, i))) : null)));
 }
 
+const ROSTER_LABELS = {
+  match: 'same', differs: 'different', 'not-entered': 'not entered', 'not-on-roster': 'not on roster',
+  excluded: 'excluded here', 'no-score': 'no base score', 'roster-only': 'only on roster',
+};
+
+function renderRoster(view) {
+  const box = $('roster');
+  const ro = view.roster;
+  box.hidden = !ro;
+  $('roster-only').disabled = !ro;
+  if (!ro && state.filter === 'roster') setFilter(null);
+  if (!ro) {
+    box.replaceChildren();
+    return;
+  }
+  const r = ro.roster;
+  const bad = ro.counts.differs + ro.counts['not-entered'] + ro.counts['not-on-roster'] + ro.counts['roster-only'];
+  const counts = Object.entries(ro.counts).filter(([k, v]) => v || k === 'match' || k === 'differs')
+    .map(([k, v]) => h('span', { class: ['differs', 'not-entered', 'not-on-roster', 'roster-only'].includes(k) && v ? 'roster-bad' : '' }, `${ROSTER_LABELS[k]} ${v}`));
+  const sep = (items) => items.flatMap((x, i) => (i ? [' · ', x] : [x]));
+  box.replaceChildren(
+    h('div', { class: 'roster-line' },
+      h('strong', {}, 'Faculty Center roster '),
+      `${r.className}${r.term ? ` · ${r.term}` : ''}${r.rosterType ? ` · ${r.rosterType}` : ''}${r.approval ? ` · ${r.approval}` : ''} · ${r.rows.length} students`,
+      h('button', {
+        type: 'button', class: 'link', title: `Remove ${ro.fileName}`,
+        onclick: () => { state.rosters.delete(view.cd.key); if (state.filter === 'roster') setFilter(null); render(); },
+      }, 'remove')),
+    h('div', { class: `roster-line sub${bad ? '' : ' ok'}` }, 'Roster grade vs letter here: ', ...sep(counts)),
+    ro.rosterOnly.length ? h('ul', { class: 'roster-only-list' }, ...ro.rosterOnly.map((x) => h('li', {},
+      `${x.name || '(no name)'} (${x.emplid}) — only on the roster`,
+      [x.rosterGrade && `roster grade ${x.rosterGrade}`, x.officialGrade && `official grade ${x.officialGrade}`, x.basis && `grading basis ${x.basis}`]
+        .filter(Boolean).map((t) => `, ${t}`).join('')))) : null,
+  );
+}
+
 function renderSummary({ summary: s }) {
   const parts = LETTERS.map((L) => h('span', { class: 'sum-item' },
     h('span', { class: `chip bg-${L}` }, L), ` ${s.counts[L]} (${pct(s.percents[L])})`));
@@ -346,16 +439,34 @@ function canvasCell(r) {
   }, `≠ ${r.canvasLetter}`);
 }
 
+const ROSTER_PROBLEMS = new Set(['differs', 'not-entered', 'not-on-roster']);
+
+function rosterCell(r) {
+  const ro = r.roster;
+  if (!ro) return '';
+  const g = ro.grade;
+  const chipClass = (x) => `chip ${LETTERS.includes(x) ? `bg-${x}` : 'bg-X'}`;
+  switch (ro.status) {
+    case 'match': return h('span', { class: 'canvas-same', title: 'Same grade on the Faculty Center roster' }, g);
+    case 'differs': return h('span', { class: `${chipClass(g)} roster-diff`, title: `Faculty Center roster grade ${g}; this page gives ${r.letter}` }, `≠ ${g}`);
+    case 'not-entered': return h('span', { class: 'flag flag-warn', title: 'No roster grade entered in Faculty Center' }, 'none');
+    case 'not-on-roster': return h('span', { class: 'flag flag-err', title: 'This Canvas student is not on the Faculty Center roster' }, 'missing');
+    default: return h('span', { class: 'canvas-same', title: `Roster grade ${g || '(none)'}${ro.official ? `, official ${ro.official}` : ''}` }, g || '–');
+  }
+}
+
 function renderTable({ c, rows }) {
   const focusKey = document.activeElement?.dataset?.key;
   let sorted = state.sort === 'name'
     ? [...rows].sort((a, b) => a.student.name.localeCompare(b.student.name, 'en'))
     : rows;
-  if (state.canvasOnly) sorted = sorted.filter((r) => r.canvasDiffers);
+  if (state.filter === 'canvas') sorted = sorted.filter((r) => r.canvasDiffers);
+  if (state.filter === 'roster') sorted = sorted.filter((r) => r.roster && ROSTER_PROBLEMS.has(r.roster.status));
   const body = [];
   if (!sorted.length) {
-    body.push(h('tr', {}, h('td', { colspan: 13, class: 'empty' },
-      state.canvasOnly ? "No student's letter differs from Canvas's default scheme." : 'No students.')));
+    body.push(h('tr', {}, h('td', { colspan: 14, class: 'empty' },
+      state.filter === 'canvas' ? "No student's letter differs from Canvas's default scheme."
+        : state.filter === 'roster' ? 'Every student is on the roster with the same grade.' : 'No students.')));
   }
   for (const r of sorted) {
     const s = r.student;
@@ -387,6 +498,7 @@ function renderTable({ c, rows }) {
       h('td', { class: 'r mono strong' }, f2(r.curved)),
       h('td', {}, r.letter ? h('span', { class: `chip bg-${r.letter}`, title: r.overridden ? `Override (computed ${r.computed})` : '' }, r.letter + (r.overridden ? '*' : '')) : '–'),
       h('td', {}, canvasCell(r)),
+      h('td', {}, rosterCell(r)),
       h('td', { class: 'r mono' }, r.gapBelow === null ? '–' : r.gapBelow.toFixed(2)),
       h('td', { class: 'r mono' }, r.toNextCutoff === null ? '–' : `${r.toNextCutoff.toFixed(2)} → ${r.nextLetter}`),
       h('td', { class: 'flags' }, h('div', { class: 'flag-list' }, ...flagsFor(r))),
@@ -410,7 +522,7 @@ function renderTable({ c, rows }) {
         },
       })),
     ));
-    if (open) body.push(h('tr', { class: 'detail' }, h('td', { colspan: 13 }, detailFor(r))));
+    if (open) body.push(h('tr', { class: 'detail' }, h('td', { colspan: 14 }, detailFor(r))));
   }
   $('tbody').replaceChildren(...body);
   if (focusKey) document.querySelector(`[data-key="${CSS.escape(focusKey)}"]`)?.focus();
@@ -437,6 +549,11 @@ function detailFor(r) {
   ];
   if (s.hasOverride) info.push(h('div', {}, h('strong', {}, 'Canvas override: '), [s.override.score, s.override.grade, s.override.status].filter(Boolean).join(' / ')));
   if (r.overridden) info.push(h('div', {}, h('strong', {}, 'Letter override: '), `${r.letter} (computed ${r.computed ?? '–'})`));
+  if (r.roster) {
+    const ro = r.roster;
+    info.push(h('div', {}, h('strong', {}, 'Faculty Center: '), ro.status === 'not-on-roster' ? 'not on the roster'
+      : [`roster grade ${ro.grade || '(none)'}`, ro.official && `official grade ${ro.official}`, ro.basis && `grading basis ${ro.basis}`].filter(Boolean).join(', ')));
+  }
   return h('div', { class: 'detail-box' }, table, h('div', { class: 'detail-info' }, ...info));
 }
 
@@ -476,7 +593,7 @@ function bind() {
 
   const input = $('file');
   input.addEventListener('change', () => {
-    if (input.files[0]) loadFile(input.files[0]);
+    if (input.files.length) loadFiles(input.files);
     input.value = '';
   });
   const drop = $('drop');
@@ -488,8 +605,7 @@ function bind() {
   drop.addEventListener('drop', (e) => {
     e.preventDefault();
     drop.classList.remove('over');
-    const f = e.dataTransfer.files[0];
-    if (f) loadFile(f);
+    if (e.dataTransfer.files.length) loadFiles(e.dataTransfer.files);
   });
   // Dropping a file anywhere else must not navigate away from the page.
   window.addEventListener('dragover', (e) => e.preventDefault());
@@ -543,15 +659,19 @@ function bind() {
   });
   $('sort-score').addEventListener('click', () => setSort('score'));
   $('sort-name').addEventListener('click', () => setSort('name'));
-  $('canvas-only').addEventListener('click', () => {
-    state.canvasOnly = !state.canvasOnly;
-    $('canvas-only').classList.toggle('on', state.canvasOnly);
-    $('canvas-only').setAttribute('aria-pressed', String(state.canvasOnly));
-    render();
-  });
+  $('canvas-only').addEventListener('click', () => { setFilter(state.filter === 'canvas' ? null : 'canvas'); render(); });
+  $('roster-only').addEventListener('click', () => { setFilter(state.filter === 'roster' ? null : 'roster'); render(); });
   $('export-csv').addEventListener('click', exportCSV);
   $('export-json').addEventListener('click', exportJSON);
   $('print').addEventListener('click', () => window.print());
+}
+
+function setFilter(f) {
+  state.filter = f;
+  for (const [id, key] of [['canvas-only', 'canvas'], ['roster-only', 'roster']]) {
+    $(id).classList.toggle('on', f === key);
+    $(id).setAttribute('aria-pressed', String(f === key));
+  }
 }
 
 function setSort(s) {

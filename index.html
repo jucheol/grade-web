@@ -19,9 +19,10 @@
 <main>
   <section id="import" class="panel import">
     <label id="drop" class="drop" for="file">
-      <input id="file" type="file" accept=".csv,.json,text/csv,application/json">
+      <input id="file" type="file" multiple accept=".csv,.json,.mhtml,.mht,text/csv,application/json,multipart/related">
       <span class="drop-main">Drop a Canvas gradebook CSV here, or click to choose</span>
-      <span class="drop-sub">A decision JSON exported from this page restores its settings.</span>
+      <span class="drop-sub">A decision JSON exported from this page restores its settings. A Faculty Center grade roster
+        saved as a web page (.mhtml) is checked against the letters here.</span>
     </label>
     <div class="file-info">
       <div id="file-name" class="file-name">No file loaded.</div>
@@ -71,6 +72,7 @@
     </section>
 
     <section class="panel summary" id="summary" aria-live="polite"></section>
+    <section class="panel roster" id="roster" aria-live="polite" hidden></section>
 
     <section class="panel chart-panel">
       <div class="chart-head">
@@ -90,6 +92,8 @@
           <button type="button" id="sort-name" class="toggle">Name</button>
           <button type="button" id="canvas-only" class="toggle" aria-pressed="false"
             title="Show only students whose letter differs from Canvas's default scheme (A 90 / B 80 / C 70 / D 60)">Canvas ≠ only</button>
+          <button type="button" id="roster-only" class="toggle" aria-pressed="false" disabled
+            title="Show only students whose Faculty Center roster grade differs, is not entered, or who are not on the roster">Roster ≠ only</button>
         </div>
       </div>
       <div class="table-wrap">
@@ -99,6 +103,7 @@
               <th class="r">#</th><th>Student</th><th>SIS ID</th><th class="r">Base</th><th class="r">Curved</th>
               <th>Letter</th>
               <th title="Letter Canvas's default scheme (A 90 / B 80 / C 70 / D 60) gives the base score, before the curve. Highlighted when it differs from Letter.">Canvas</th>
+              <th title="Grade on the Faculty Center roster (load the roster page saved as .mhtml). Highlighted when it differs from Letter.">Roster</th>
               <th class="r" title="Curved score minus the next student below">Gap</th>
               <th class="r" title="Points needed to reach the next higher cutoff">To next</th>
               <th>Flags</th><th title="Leave out of GPA and distribution">Excl.</th><th>Override</th><th>Reason</th>
