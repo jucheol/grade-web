@@ -155,6 +155,11 @@ tr.row:hover td { background: #f1f5fb; }
 .flag-warn { background: #fce8dc; color: #8a3b0b; }
 .flag-err { background: #f9e0de; color: #8a1f14; }
 .flag-border { background: #ffe9a3; color: #6b5200; }
+tr.canvas-diff-row td:first-child { box-shadow: inset 3px 0 0 #b42318; }
+.canvas-same { color: #98a2ad; font-weight: 600; padding-left: 6px; }
+.canvas-diff { outline: 2px solid #b42318; outline-offset: 1px; }
+.canvas-count.on { color: #b42318; font-weight: 600; }
+td.empty { color: var(--muted); text-align: center; padding: 14px; }
 .reason { width: 150px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; }
 tr.detail td { background: #fafbfc; }
 .detail-box { display: flex; gap: 24px; padding: 6px 4px 10px 24px; align-items: flex-start; }
@@ -172,7 +177,7 @@ tr.detail td { background: #fafbfc; }
 @media print {
   :root { background: #fff; font-size: 11px; }
   .top .privacy, .import, .controls button, .exports, .foot, .sort, .chart-head .note, #curve-range,
-  .tabs, th:nth-child(n+10), td:nth-child(n+10) { display: none !important; }
+  .tabs, th:nth-child(n+11), td:nth-child(n+11) { display: none !important; }
   .controls .ctl-row:last-child { display: none; }
   .panel { border: none; padding: 4px 0; margin: 0 0 6px; break-inside: avoid; }
   .chart-panel { break-inside: avoid; }

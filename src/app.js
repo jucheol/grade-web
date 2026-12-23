@@ -20,6 +20,7 @@ const state = {
   active: null,
   cohorts: new Map(), // key -> { settings, excluded: Map, overrides: Map }
   sort: 'score',
+  canvasOnly: false, // table shows only students whose letter differs from Canvas's default scheme
   expanded: new Set(),
   pendingDecision: null,
 };
@@ -316,7 +317,12 @@ function renderSummary({ summary: s }) {
     h('div', { class: 'sum-line sub' },
       `Counted ${s.n} · Mean ${f2(s.mean)} · Median ${f2(s.median)} · Excluded ${s.excluded}`,
       s.overridden ? ` · Overrides ${s.overridden}` : '',
-      s.ungraded ? ` · No base score ${s.ungraded}` : ''),
+      s.ungraded ? ` · No base score ${s.ungraded}` : '',
+      ' · ',
+      h('span', {
+        class: s.canvasDiffers ? 'canvas-count on' : 'canvas-count',
+        title: "Students whose letter differs from Canvas's default scheme (A 90 / B 80 / C 70 / D 60) applied to the curved score",
+      }, `Differs from Canvas default scheme ${s.canvasDiffers}`)),
   );
 }
 
@@ -331,17 +337,32 @@ function flagsFor(r) {
   return f;
 }
 
+function canvasCell(r) {
+  if (r.canvasLetter === null) return '–';
+  if (!r.canvasDiffers) return h('span', { class: 'canvas-same', title: "Same letter under Canvas's default scheme" }, r.canvasLetter);
+  return h('span', {
+    class: `chip bg-${r.canvasLetter} canvas-diff`,
+    title: `Canvas's default scheme (A 90 / B 80 / C 70 / D 60) gives ${r.canvasLetter} for ${f2(r.curved)}; this page gives ${r.letter}`,
+  }, `≠ ${r.canvasLetter}`);
+}
+
 function renderTable({ c, rows }) {
   const focusKey = document.activeElement?.dataset?.key;
-  const sorted = state.sort === 'name'
+  let sorted = state.sort === 'name'
     ? [...rows].sort((a, b) => a.student.name.localeCompare(b.student.name, 'en'))
     : rows;
+  if (state.canvasOnly) sorted = sorted.filter((r) => r.canvasDiffers);
   const body = [];
+  if (!sorted.length) {
+    body.push(h('tr', {}, h('td', { colspan: 13, class: 'empty' },
+      state.canvasOnly ? "No student's letter differs from Canvas's default scheme." : 'No students.')));
+  }
   for (const r of sorted) {
     const s = r.student;
     const id = s.sisId;
     const open = state.expanded.has(id);
-    const cls = ['row', r.excluded ? 'excluded' : '', r.borderline && !r.excluded ? 'borderline' : '', open ? 'open' : ''].join(' ');
+    const cls = ['row', r.excluded ? 'excluded' : '', r.borderline && !r.excluded ? 'borderline' : '',
+      r.canvasDiffers ? 'canvas-diff-row' : '', open ? 'open' : ''].join(' ');
     const ovSelect = h('select', {
       'data-key': `ov:${id}`,
       'aria-label': `Override letter for ${s.name}`,
@@ -365,6 +386,7 @@ function renderTable({ c, rows }) {
       h('td', { class: 'r mono' }, f2(r.base)),
       h('td', { class: 'r mono strong' }, f2(r.curved)),
       h('td', {}, r.letter ? h('span', { class: `chip bg-${r.letter}`, title: r.overridden ? `Override (computed ${r.computed})` : '' }, r.letter + (r.overridden ? '*' : '')) : '–'),
+      h('td', {}, canvasCell(r)),
       h('td', { class: 'r mono' }, r.gapBelow === null ? '–' : r.gapBelow.toFixed(2)),
       h('td', { class: 'r mono' }, r.toNextCutoff === null ? '–' : `${r.toNextCutoff.toFixed(2)} → ${r.nextLetter}`),
       h('td', { class: 'flags' }, h('div', { class: 'flag-list' }, ...flagsFor(r))),
@@ -388,7 +410,7 @@ function renderTable({ c, rows }) {
         },
       })),
     ));
-    if (open) body.push(h('tr', { class: 'detail' }, h('td', { colspan: 12 }, detailFor(r))));
+    if (open) body.push(h('tr', { class: 'detail' }, h('td', { colspan: 13 }, detailFor(r))));
   }
   $('tbody').replaceChildren(...body);
   if (focusKey) document.querySelector(`[data-key="${CSS.escape(focusKey)}"]`)?.focus();
@@ -521,6 +543,12 @@ function bind() {
   });
   $('sort-score').addEventListener('click', () => setSort('score'));
   $('sort-name').addEventListener('click', () => setSort('name'));
+  $('canvas-only').addEventListener('click', () => {
+    state.canvasOnly = !state.canvasOnly;
+    $('canvas-only').classList.toggle('on', state.canvasOnly);
+    $('canvas-only').setAttribute('aria-pressed', String(state.canvasOnly));
+    render();
+  });
   $('export-csv').addEventListener('click', exportCSV);
   $('export-json').addEventListener('click', exportJSON);
   $('print').addEventListener('click', () => window.print());

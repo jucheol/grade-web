@@ -81,13 +81,14 @@ const fmt2 = (x) => (x === null || x === undefined ? '' : x.toFixed(2));
 /**
  * Grades CSV for Faculty Center entry, in name order.
  * Columns: SIS ID (leading zeros stripped), name, section, base, curve, curved,
- * letter, computed letter, excluded, override, reason.
+ * letter, computed letter, excluded, override, reason, and the letter Canvas's default scheme
+ * (A 90 / B 80 / C 70 / D 60) gives the curved score.
  */
 export function gradesCSV(rows, settings) {
   const sorted = [...rows].sort((a, b) => a.student.name.localeCompare(b.student.name, 'en'));
   const out = [[
     'SIS User ID', 'Student', 'Section', settings.base, 'Curve', 'Curved', 'Letter',
-    'Computed Letter', 'Excluded', 'Override', 'Reason',
+    'Computed Letter', 'Excluded', 'Override', 'Reason', 'Canvas Default Letter',
   ]];
   for (const r of sorted) {
     out.push([
@@ -102,6 +103,7 @@ export function gradesCSV(rows, settings) {
       r.excluded ? 'yes' : '',
       r.overridden ? 'yes' : '',
       [r.excluded ? r.excludeReason : '', r.overridden ? r.overrideReason : ''].filter(Boolean).join('; '),
+      r.canvasLetter ?? '',
     ]);
   }
   return toCSV(out);

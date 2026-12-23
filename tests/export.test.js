@@ -41,6 +41,8 @@ test('grades CSV: name order, stripped IDs, curve, reasons', () => {
   assert.equal(r1[9], 'yes');
   assert.equal(r1[10], 'incomplete, resolved');
   assert.equal(body.find((r) => r[0] === id0)[8], 'yes');
+  assert.equal(out[0][11], 'Canvas Default Letter');
+  assert.ok(body.every((r) => ['A', 'B', 'C', 'D', 'F', ''].includes(r[11])));
 });
 
 test('decision JSON round trip restores settings, exclusions and overrides', async () => {

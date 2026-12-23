@@ -10,6 +10,11 @@ export const POINTS = { A: 4, B: 3, C: 2, D: 1, F: 0 };
 export const DEFAULT_CUTOFFS = Object.freeze({ A: 90, B: 80, C: 70, D: 50 });
 export const DEFAULT_CURVE = 0;
 export const DEFAULT_BORDERLINE = 1;
+/**
+ * Canvas's default letter scheme without +/- (also the CSULB Faculty Center grade-pull table):
+ * the letter Canvas gives a percentage when no custom scheme is set.
+ */
+export const CANVAS_DEFAULT_SCHEME = Object.freeze({ A: 90, B: 80, C: 70, D: 60 });
 
 /** Remove floating-point noise (scores have 2 decimals; 1e-6 is far below that). */
 export function clean(x) {
@@ -62,6 +67,8 @@ export function gradeCohort(students, settings, marks = {}) {
     const computed = graded ? letterFor(curved, cutoffs) : null;
     const ov = overrides.get(s.sisId);
     const letter = ov && LETTERS.includes(ov.letter) ? ov.letter : computed;
+    const isExcluded = excluded.has(s.sisId);
+    const canvasLetter = graded ? letterFor(curved, CANVAS_DEFAULT_SCHEME) : null;
     const nearCut = graded
       ? CUT_LETTERS.filter((L) => Math.abs(curved - cutoffs[L]) <= borderline + 1e-9)
       : [];
@@ -74,8 +81,11 @@ export function gradeCohort(students, settings, marks = {}) {
       letter,
       overridden: Boolean(ov && LETTERS.includes(ov.letter)),
       overrideReason: ov?.reason ?? '',
-      excluded: excluded.has(s.sisId),
+      excluded: isExcluded,
       excludeReason: excluded.get(s.sisId) ?? '',
+      // Letter Canvas's default scheme gives the curved score, and whether it differs from this page's letter.
+      canvasLetter,
+      canvasDiffers: !isExcluded && letter !== null && canvasLetter !== null && letter !== canvasLetter,
       borderline: nearCut.length > 0,
       nearCut,
       toNextCutoff: nextUp ? clean(cutoffs[nextUp] - curved) : null,
@@ -130,6 +140,7 @@ export function summarize(rows) {
     excluded: rows.filter((r) => r.excluded).length,
     ungraded: rows.filter((r) => r.curved === null).length,
     overridden: rows.filter((r) => r.overridden).length,
+    canvasDiffers: rows.filter((r) => r.canvasDiffers).length,
   };
 }
 

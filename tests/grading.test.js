@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parseCanvas, DEFAULT_BASE } from '../src/canvas.js';
 import {
   letterFor, gradeCohort, summarize, gpaAt, minCurveForGPA, largestGaps, effectiveCutoffs,
-  DEFAULT_CUTOFFS, cutoffsValid, moveCutoff, nearestCutoff, median, curvedScore,
+  DEFAULT_CUTOFFS, cutoffsValid, moveCutoff, nearestCutoff, median, curvedScore, CANVAS_DEFAULT_SCHEME,
 } from '../src/grading.js';
 
 const B = DEFAULT_BASE;
@@ -136,4 +136,28 @@ test('cutoff order is enforced', () => {
   assert.ok(cutoffsValid(DEFAULT_CUTOFFS));
   assert.equal(moveCutoff(DEFAULT_CUTOFFS, 'B', 91), null);
   assert.deepEqual(moveCutoff(DEFAULT_CUTOFFS, 'B', 77.1), { A: 90, B: 77.1, C: 70, D: 50 });
+});
+
+test('Canvas default scheme letter of the curved score, and where it differs from this page', () => {
+  assert.deepEqual({ ...CANVAS_DEFAULT_SCHEME }, { A: 90, B: 80, C: 70, D: 60 });
+  const cut = { A: 88, B: 77, C: 70, D: 60 };
+  // curved = base + 2: 90 (A/A), 88.5 (A/B), 79 (B/C), 75 (C/C), 59.99 (F/F), 76.99 (C/C)
+  const s = cohort([88, 86.5, 77, 73, 57.99, 74.99]);
+  const rows = gradeCohort(s, set(2, cut));
+  const by = (id) => rows.find((r) => r.student.sisId === String(id));
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map((i) => by(i).canvasLetter), ['A', 'B', 'C', 'C', 'F', 'C']);
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map((i) => by(i).canvasDiffers), [false, true, true, false, false, false]);
+  assert.equal(summarize(rows).canvasDiffers, 2);
+
+  // A letter override is compared as the final letter; excluded students are not flagged.
+  const marks = { overrides: new Map([['4', { letter: 'B', reason: 'regrade' }]]), excluded: new Map([['2', '']]) };
+  const rows2 = gradeCohort(s, set(2, cut), marks);
+  assert.equal(rows2.find((r) => r.student.sisId === '4').canvasDiffers, true);
+  assert.equal(rows2.find((r) => r.student.sisId === '2').canvasDiffers, false);
+  assert.equal(summarize(rows2).canvasDiffers, 2);
+
+  // Same cutoffs as Canvas: nothing differs. Ungraded students: no Canvas letter.
+  const rows3 = gradeCohort([...s, { name: 'X, Y', sisId: '9', scores: {} }], set(2, CANVAS_DEFAULT_SCHEME));
+  assert.equal(summarize(rows3).canvasDiffers, 0);
+  assert.equal(rows3.find((r) => r.student.sisId === '9').canvasLetter, null);
 });
