@@ -597,6 +597,10 @@ function bind() {
     input.value = '';
   });
   const drop = $('drop');
+  // The whole drop zone opens the file chooser (it is a div, so the steps list can be a real <ol>).
+  drop.addEventListener('click', (e) => {
+    if (e.target !== input) input.click();
+  });
   drop.addEventListener('dragover', (e) => {
     e.preventDefault();
     drop.classList.add('over');

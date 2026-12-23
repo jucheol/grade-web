@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grade curve &amp; cutoffs</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261223">
 <script type="module" src="src/app.js"></script>
 </head>
 <body>
@@ -18,16 +18,17 @@
 
 <main>
   <section id="import" class="panel import">
-    <label id="drop" class="drop" for="file">
-      <input id="file" type="file" multiple accept=".csv,.json,.mhtml,.mht,text/csv,application/json,multipart/related">
+    <div id="drop" class="drop" title="Drop files here, or click to choose">
+      <input id="file" type="file" multiple accept=".csv,.json,.mhtml,.mht,text/csv,application/json,multipart/related"
+        aria-label="Choose a Canvas gradebook CSV or a Faculty Center grade roster (.mhtml)">
       <span class="drop-main">Drop a Canvas gradebook CSV here, or click to choose</span>
       <span class="drop-sub">To check the grades entered in Faculty Center, also drop the class's Grade Roster saved as .mhtml:</span>
-      <span class="drop-steps">
-        <span>1. Faculty Center → Grade Roster for the class. Click <b>View All</b>, and <b>Save</b> if you changed grades.</span>
-        <span>2. In Chrome press <b>Ctrl+S</b> (Mac <b>⌘S</b>) and choose <b>Webpage, Single File</b> (.mhtml).</span>
-        <span>3. Drop that file here, with or after the CSV. One file per class (e.g. CECS 458 and CECS 558).</span>
-      </span>
-    </label>
+      <ol class="drop-steps">
+        <li>Faculty Center → <b>Grade Roster</b> for the class:<br>click <b>View All</b>, and <b>Save</b> if you changed grades.</li>
+        <li>In Chrome press <b>Ctrl+S</b> (Mac <b>⌘S</b>)<br>and choose <b>Webpage, Single File</b>.</li>
+        <li>Drop the .mhtml file here, with or after the CSV.<br>One file per class (e.g. CECS 458 and CECS 558).</li>
+      </ol>
+    </div>
     <div class="file-info">
       <div id="file-name" class="file-name">No file loaded.</div>
       <div class="file-row">
