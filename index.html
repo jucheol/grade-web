@@ -21,8 +21,12 @@
     <label id="drop" class="drop" for="file">
       <input id="file" type="file" multiple accept=".csv,.json,.mhtml,.mht,text/csv,application/json,multipart/related">
       <span class="drop-main">Drop a Canvas gradebook CSV here, or click to choose</span>
-      <span class="drop-sub">A decision JSON exported from this page restores its settings. A Faculty Center grade roster
-        saved as a web page (.mhtml) is checked against the letters here.</span>
+      <span class="drop-sub">To check the grades entered in Faculty Center, also drop the class's Grade Roster saved as .mhtml:</span>
+      <span class="drop-steps">
+        <span>1. Faculty Center → Grade Roster for the class. Click <b>View All</b>, and <b>Save</b> if you changed grades.</span>
+        <span>2. In Chrome press <b>Ctrl+S</b> (Mac <b>⌘S</b>) and choose <b>Webpage, Single File</b> (.mhtml).</span>
+        <span>3. Drop that file here, with or after the CSV. One file per class (e.g. CECS 458 and CECS 558).</span>
+      </span>
     </label>
     <div class="file-info">
       <div id="file-name" class="file-name">No file loaded.</div>
